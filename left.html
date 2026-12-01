@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Left Navigation Menu</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: #111827;
+      color: #f3f4f6;
+      padding: 16px 12px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      user-select: none;
+    }
+
+    .menu-title {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #9ca3af;
+      margin-bottom: 8px;
+      padding-left: 8px;
+    }
+
+    /* 按鈕基礎樣式（將按鈕改為超連結 A 標籤，外觀維持不變） */
+    .menu-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: #e5e7eb;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(8px);
+      text-decoration: none;
+    }
+
+    /* Hover 特效：右移、發光與亮色背景 */
+    .menu-btn:hover {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: rgba(129, 140, 248, 0.5);
+      color: #ffffff;
+      transform: translateX(6px);
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Active 選取狀態 */
+    .menu-btn.active {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      border-color: #818cf8;
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+    }
+
+    .menu-btn.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #ffffff;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* 圖示與文字 */
+    .icon {
+      font-size: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-btn:hover .icon {
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu-title">控制面板</div>
+
+  <!-- 功能選單按鈕 -->
+  <a class="menu-btn active" onclick="setActive(this)">
+    <span class="icon">👤</span>
+    <span class="text">林哲仲的選單</span>
+  </a>
+
+  <!-- 點擊後在 rf 區塊顯示原先已設定好的首頁 -->
+  <a href="https://jungle-critters-guide.lovable.app" target="rf" class="menu-btn" onclick="setActive(this)">
+    <span class="icon">🏠</span>
+    <span class="text">首頁</span>
+  </a>
+
+  <!-- 新增：點擊後在 rf 區塊顯示期中考頁面 (B11313016.html) -->
+  <a href="B11313016.html" target="rf" class="menu-btn" onclick="setActive(this)">
+    <span class="icon">📝</span>
+    <span class="text">期中考</span>
+  </a>
+
+  <!-- 點擊後跳出新分頁至成績查詢 -->
+  <a href="https://reurl.cc/jV0nKn" target="_blank" class="menu-btn" onclick="setActive(this)">
+    <span class="icon">📊</span>
+    <span class="text">成績查詢</span>
+  </a>
+  
+  <!-- 點擊後在 rf 區塊顯示維基百科首頁 -->
+  <a href="https://www.wikipedia.org" target="rf" class="menu-btn" onclick="setActive(this)">
+    <span class="icon">📚</span>
+    <span class="text">維基百科</span>
+  </a>
+
+  <!-- 點擊後跳出新分頁至健行科技大學首頁 -->
+  <a href="https://www.uch.edu.tw" target="_blank" class="menu-btn" onclick="setActive(this)">
+    <span class="icon">🎓</span>
+    <span class="text">健行科技大學</span>
+  </a>
+  
+  <script>
+    // 點擊時切換高亮外框 (active 樣式)
+    function setActive(element) {
+      document.querySelectorAll('.menu-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      element.classList.add('active');
+    }
+  </script>
+</body>
+</html>
